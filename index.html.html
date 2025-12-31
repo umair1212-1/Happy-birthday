@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Happy Birthday Sania! 🎂</title>
+    <!-- Clean Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@400;500;600&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B9D;
+            --secondary: #9C27B0;
+            --accent: #FFD166;
+            --light: #FFF5F8;
+            --dark: #1A1A2E;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #16213E 100%);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 157, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(156, 39, 176, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 209, 102, 0.08) 0%, transparent 50%);
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: fixed;
+            font-size: 2.2rem;
+            opacity: 0.5;
+            z-index: -1;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(30px) rotate(240deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding: 30px 20px;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Login Screen */
+        .login-container {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid var(--glass-border);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 80px rgba(255, 107, 157, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .input-group {
+            position: relative;
+            margin: 25px 0;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 18px 20px 18px 55px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 20px 0;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.3);
+            font-family: 'Quicksand', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .error-message {
+            color: #FFD166;
+            margin-top: 15px;
+            font-size: 14px;
+            display: none;
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(255, 209, 102, 0.1);
+            border: 1px solid rgba(255, 209, 102, 0.2);
+        }
+
+        /* Gift Screen */
+        .gift-container {
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .gift-box {
+            width: 250px;
+            height: 250px;
+            margin: 30px auto;
+            position: relative;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .gift-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gift-inner.open {
+            transform: rotateY(180deg);
+        }
+
+        .gift-front, .gift-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 30px;
+        }
+
+        .gift-front {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 15px 35px rgba(255, 107, 157, 0.3);
+        }
+
+        .gift-back {
+            background: rgba(0, 0, 0, 0.85);
+            transform: rotateY(180deg);
+            border: 2px solid var(--accent);
+        }
+
+        .gift-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .gift-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--accent);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Wish Screen */
+        .wish-container {
+            max-width: 800px;
+            width: 90%;
+        }
+
+        .wish-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .wish-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 50px 40px;
+            margin: 30px 0;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        /* CLEAN WISH TEXT - Single Paragraph */
+        .wish-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            line-height: 1.8;
+            padding: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Typing cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.4rem;
+            background: var(--accent);
+            margin-left: 5px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Share Button */
+        .share-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .share-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            font-family: 'Quicksand', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px auto;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .share-btn i {
+            font-size: 20px;
+        }
+
+        .final-celebration {
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 40px 0;
+            opacity: 0.8;
+        }
+
+        /* Loader */
+        .loader {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .loader.active {
+            display: flex;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 100;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 107, 157, 0.2);
+            border-color: var(--primary);
+        }
+
+        /* Celebration Effects */
+        .celebration-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            animation: particleFall 5s linear forwards;
+        }
+
+        @keyframes particleFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hint Text */
+        .hint {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-element" style="top:10%; left:5%;">✨</div>
+    <div class="floating-element" style="top:20%; right:10%; animation-delay:2s;">🎂</div>
+    <div class="floating-element" style="bottom:30%; left:15%; animation-delay:4s;">🎉</div>
+    <div class="floating-element" style="bottom:20%; right:20%; animation-delay:6s;">🎁</div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+        <div style="color: white; font-size: 16px;">Loading birthday magic...</div>
+    </div>
+
+    <!-- Back Button -->
+    <button class="back-btn" id="backBtn" style="display: none;" onclick="goBack()">
+        ← Back
+    </button>
+
+    <!-- Screen 1: Login -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container animate__animated animate__zoomIn">
+            <div class="logo">Happy Birthday</div>
+            <div class="tagline">A special celebration for Sania</div>
+            
+            <div class="input-group">
+                <i>👑</i>
+                <input type="text" id="nameInput" placeholder="Your name" value="Sania">
+            </div>
+            
+            <div class="input-group">
+                <i>🔐</i>
+                <input type="password" id="codeInput" placeholder="Secret code" value="1January">
+            </div>
+            
+            <button class="btn" onclick="checkAccess()">
+                Begin Celebration
+            </button>
+            
+            <div class="error-message" id="errorMessage"></div>
+            
+            <div class="hint">
+                Hint: Use your birthday date as the secret code
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 2: Simple Gift -->
+    <div id="giftScreen" class="screen">
+        <div class="gift-container">
+            <h1 class="wish-title animate__animated animate__fadeInDown">Your Birthday Surprise</h1>
+            
+            <div class="gift-box" onclick="openGift()">
+                <div class="gift-inner" id="giftInner">
+                    <div class="gift-front">
+                        <div class="gift-icon">🎁</div>
+                        <div style="color: white; font-size: 18px;">Tap to open</div>
+                    </div>
+                    <div class="gift-back">
+                        <div class="gift-text">Happy Birthday Sania! 🎂</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hint">Click on the gift box to open</div>
+            
+            <button class="btn" onclick="proceedToWish()" id="proceedBtn" style="display: none; margin-top: 30px;">
+                Continue to Birthday Wish
+            </button>
+        </div>
+    </div>
+
+    <!-- Screen 3: Clean Wish with Share -->
+    <div id="wishScreen" class="screen">
+        <div class="wish-container">
+            <h1 class="wish-title animate__animated animate__fadeInDown">Happy Birthday Sania! 🎉</h1>
+            
+            <div class="wish-card animate__animated animate__fadeInUp">
+                <!-- CLEAN SINGLE PARAGRAPH WISH TEXT -->
+                <div class="wish-text" id="wishText"></div>
+                
+                <!-- SHARE BUTTON -->
+                <div class="share-container">
+                    <button class="share-btn" onclick="shareBirthdayWish()">
+                        <i>📱</i> Share with Friends
+                    </button>
+                    <div class="hint">Spread the birthday joy with everyone!</div>
+                </div>
+                
+                <div class="final-celebration" id="finalCelebration">
+                    🎂 🎉 ✨ 🎈
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1000;"></canvas>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-birthday-happy-438.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            secretCode: '1january',
+            userName: 'sania',
+            shareText: "🎂 Happy Birthday Sania! 🎉\n\nCheck out this beautiful birthday wish created specially for Sania! It's a magical interactive birthday experience with lovely animations and heartfelt wishes.\n\nSend your birthday wishes through this link: ",
+            shareUrl: window.location.href
+        };
+
+        // State Management
+        let state = {
+            currentScreen: 'login',
+            userData: {
+                name: 'Sania'
+            },
+            musicPlaying: false
+        };
+
+        // Particle System
+        class ParticleSystem {
+            constructor() {
+                this.canvas = document.getElementById('confettiCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.particles = [];
+                this.resizeCanvas();
+                window.addEventListener('resize', () => this.resizeCanvas());
+                this.animate();
+            }
+
+            resizeCanvas() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+
+            createConfetti(count, x, y) {
+                const colors = ['#FF6B9D', '#9C27B0', '#FFD166', '#4CC9F0'];
+                for (let i = 0; i < count; i++) {
+                    this.particles.push({
+                        x: x || Math.random() * this.canvas.width,
+                        y: y || -20,
+                        size: Math.random() * 8 + 4,
+                        speedX: Math.random() * 3 - 1.5,
+                        speedY: Math.random() * 2 + 1,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        rotation: Math.random() * 360,
+                        life: 150,
+                        gravity: 0.05
+                    });
+                }
+            }
+
+            update() {
+                for (let i = this.particles.length - 1; i >= 0; i--) {
+                    const p = this.particles[i];
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    p.speedY += p.gravity;
+                    p.life--;
+                    
+                    if (p.life <= 0 || p.y > this.canvas.height) {
+                        this.particles.splice(i, 1);
+                    }
+                }
+            }
+
+            draw() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                this.particles.forEach(p => {
+                    this.ctx.save();
+                    this.ctx.translate(p.x, p.y);
+                    this.ctx.rotate(p.rotation * Math.PI / 180);
+                    this.ctx.globalAlpha = Math.min(1, p.life / 50);
+                    this.ctx.fillStyle = p.color;
+                    this.ctx.beginPath();
+                    this.ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                    this.ctx.fill();
+                    this.ctx.restore();
+                });
+            }
+
+            animate() {
+                this.update();
+                this.draw();
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+
+        // Initialize
+        const particles = new ParticleSystem();
+        let screenHistory = ['login'];
+
+        // Utility Functions
+        function showLoader(show) {
+            document.getElementById('loader').classList.toggle('active', show);
+        }
+
+        function switchScreen(screenId) {
+            showLoader(true);
+            
+            setTimeout(() => {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                document.getElementById(screenId).classList.add('active');
+                
+                document.getElementById('backBtn').style.display = screenId === 'login' ? 'none' : 'block';
+                
+                if (screenHistory[screenHistory.length - 1] !== screenId) {
+                    screenHistory.push(screenId);
+                }
+                
+                state.currentScreen = screenId;
+                
+                if (screenId === 'wishScreen') {
+                    setTimeout(() => {
+                        setupWishScreen();
+                    }, 300);
+                }
+                
+                showLoader(false);
+                particles.createConfetti(10);
+                
+            }, 500);
+        }
+
+        function goBack() {
+            if (screenHistory.length > 1) {
+                screenHistory.pop();
+                const prevScreen = screenHistory[screenHistory.length - 1];
+                switchScreen(prevScreen);
+            }
+        }
+
+        // Login
+        function checkAccess() {
+            const name = document.getElementById('nameInput').value.trim().toLowerCase();
+            const code = document.getElementById('codeInput').value.trim().toLowerCase();
+            const error = document.getElementById('errorMessage');
+            
+            if (!name || !code) {
+                error.textContent = "Please enter both your name and the secret code";
+                error.style.display = 'block';
+                return;
+            }
+            
+            if (name.includes(CONFIG.userName) && code === CONFIG.secretCode) {
+                state.userData.name = document.getElementById('nameInput').value.trim();
+                error.style.display = 'none';
+                
+                // Start background music
+                const music = document.getElementById('bgMusic');
+                music.volume = 0.15;
+                music.play().then(() => {
+                    state.musicPlaying = true;
+                }).catch(() => {});
+                
+                // Create celebration effect
+                createCelebrationEffect();
+                
+                setTimeout(() => {
+                    switchScreen('giftScreen');
+                }, 1000);
+                
+            } else {
+                error.textContent = "This birthday wish is specially created for Sania";
+                error.style.display = 'block';
+            }
+        }
+
+        function createCelebrationEffect() {
+            particles.createConfetti(50);
+            
+            // Create floating particles
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'celebration-particle';
+                    particle.innerHTML = ['✨', '🎉', '🎊', '🌟'][Math.floor(Math.random() * 4)];
+                    particle.style.left = Math.random() * 100 + 'vw';
+                    particle.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    particle.style.color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+                    particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => particle.remove(), 5000);
+                }, i * 100);
+            }
+        }
+
+        // Gift Functions
+        function openGift() {
+            const giftInner = document.getElementById('giftInner');
+            const proceedBtn = document.getElementById('proceedBtn');
+            
+            if (!giftInner.classList.contains('open')) {
+                giftInner.classList.add('open');
+                
+                // Create celebration
+                particles.createConfetti(30);
+                
+                // Show proceed button after delay
+                setTimeout(() => {
+                    proceedBtn.style.display = 'block';
+                    proceedBtn.classList.add('animate__animated', 'animate__pulse');
+                }, 1000);
+            }
+        }
+
+        function proceedToWish() {
+            switchScreen('wishScreen');
+        }
+
+        // Wish Screen Setup
+        function setupWishScreen() {
+            // Clean single paragraph birthday wish
+            const wishText = document.getElementById('wishText');
+            wishText.innerHTML = '';
+            
+            const message = "Dear Sania, on this wonderful day that celebrates you, I want to send my warmest wishes and heartfelt congratulations. May your birthday be filled with beautiful moments, laughter that echoes, and joy that lasts forever. May this new chapter bring you closer to your dreams, and may every wish you make come true in the most magical ways. You deserve all the happiness in the world, and may this year be your most beautiful yet. Wishing you a day as wonderful as you are, filled with love, laughter, and celebration. Happy Birthday!";
+            
+            let charIndex = 0;
+            let speed = 30;
+            
+            function typeWriter() {
+                if (charIndex < message.length) {
+                    wishText.innerHTML += message.charAt(charIndex);
+                    charIndex++;
+                    
+                    // Occasionally create particles while typing
+                    if (charIndex % 20 === 0) {
+                        particles.createConfetti(2);
+                    }
+                    
+                    setTimeout(typeWriter, speed);
+                } else {
+                    wishText.innerHTML += '<span class="typing-cursor"></span>';
+                    
+                    // Final celebration
+                    particles.createConfetti(50);
+                }
+            }
+            
+            // Start typing after a short delay
+            setTimeout(typeWriter, 300);
+            
+            // Animate final celebration emojis
+            animateFinalCelebration();
+            
+            // Start continuous celebration
+            startContinuousCelebration();
+        }
+
+        function animateFinalCelebration() {
+            const symbols = ['🎂', '🎉', '✨', '🎈', '🎁', '🥳', '🎊', '🌟'];
+            const finalCelebration = document.getElementById('finalCelebration');
+            
+            setInterval(() => {
+                let randomSymbols = [];
+                for (let i = 0; i < 4; i++) {
+                    randomSymbols.push(symbols[Math.floor(Math.random() * symbols.length)]);
+                }
+                finalCelebration.innerHTML = randomSymbols.join(' ');
+            }, 1500);
+        }
+
+        function startContinuousCelebration() {
+            // Create particles every 3 seconds
+            setInterval(() => {
+                if (state.currentScreen === 'wishScreen') {
+                    particles.createConfetti(3);
+                }
+            }, 3000);
+        }
+
+        // ACTIVE SHARE FUNCTION
+        function shareBirthdayWish() {
+            const shareData = {
+                title: '🎂 Happy Birthday Sania!',
+                text: CONFIG.shareText + CONFIG.shareUrl,
+                url: CONFIG.shareUrl
+            };
+            
+            // Try Web Share API first (mobile devices)
+            if (navigator.share && navigator.canShare(shareData)) {
+                navigator.share(shareData)
+                    .then(() => {
+                        console.log('Successfully shared');
+                        showShareSuccess();
+                    })
+                    .catch(err => {
+                        console.log('Error sharing:', err);
+                        fallbackShare();
+                    });
+            } else {
+                // Fallback for desktop and browsers without Web Share API
+                fallbackShare();
+            }
+        }
+
+        function fallbackShare() {
+            // Create a temporary textarea for copying
+            const textarea = document.createElement('textarea');
+            textarea.value = CONFIG.shareText + CONFIG.shareUrl;
+            document.body.appendChild(textarea);
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            
+            try {
+                // Try to copy to clipboard
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    alert("✨ Birthday wish link copied to clipboard!\n\nYou can now paste and share it with friends on WhatsApp, Facebook, or any other app.");
+                    showShareSuccess();
+                } else {
+                    // If copy fails, open WhatsApp directly
+                    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(CONFIG.shareText + CONFIG.shareUrl)}`;
+                    window.open(whatsappUrl, '_blank');
+                    showShareSuccess();
+                }
+            } catch (err) {
+                // If everything fails, show the link for manual copy
+                prompt("Copy this birthday wish link to share with friends:", CONFIG.shareUrl);
+                showShareSuccess();
+            }
+            
+            document.body.removeChild(textarea);
+        }
+
+        function showShareSuccess() {
+            // Visual feedback for successful share
+            particles.createConfetti(30);
+            
+            // Create celebration particles
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'celebration-particle';
+                    particle.innerHTML = '✨';
+                    particle.style.left = Math.random() * 100 + 'vw';
+                    particle.style.fontSize = '25px';
+                    particle.style.color = '#FFD166';
+                    particle.style.animationDuration = '3s';
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => particle.remove(), 3000);
+                }, i * 100);
+            }
+            
+            // Show temporary message
+            const originalText = document.querySelector('.share-btn').innerHTML;
+            document.querySelector('.share-btn').innerHTML = '<i>✅</i> Link Copied!';
+            document.querySelector('.share-btn').style.background = 'linear-gradient(135deg, #4CAF50, #2E7D32)';
+            
+            setTimeout(() => {
+                document.querySelector('.share-btn').innerHTML = originalText;
+                document.querySelector('.share-btn').style.background = 'linear-gradient(135deg, #25D366, #128C7E)';
+            }, 2000);
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            showLoader(false);
+            
+            // Create initial floating particles
+            setInterval(() => {
+                particles.createConfetti(2);
+            }, 2000);
+            
+            // Set current URL for sharing
+            CONFIG.shareUrl = window.location.href;
+            
+            // Make sure share button is clickable
+            document.querySelectorAll('button').forEach(btn => {
+                btn.style.cursor = 'pointer';
+                btn.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+            
+            // Add click effect to gift box
+            document.querySelector('.gift-box').addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
